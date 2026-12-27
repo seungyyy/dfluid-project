@@ -13,13 +13,20 @@
     "isolatedModules": true,
     "jsx": "react-jsx",
     "incremental": true,
+    "baseUrl": ".",
     "plugins": [
       {
         "name": "next"
       }
     ],
     "paths": {
-      "@/*": ["./*"]
+      "~styles/*": ["src/styles/*"],
+      "~components/*": ["src/app/components/*"],
+      "~lib/*": ["src/lib/*"],
+      "~hooks/*": ["src/hooks/*"],
+      "~static/*": ["public/static/*"],
+      "~data/*": ["src/data/*"],
+      "~helper/*": ["src/helper/*"]
     }
   },
   "include": [
