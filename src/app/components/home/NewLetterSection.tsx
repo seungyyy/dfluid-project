@@ -1,11 +1,11 @@
 import { NewsletterForm } from '~components/home/NewsletterForm';
 import { ssrImagefetch } from '~lib/handler';
 
-const SectionNewLetter = async () => {
+const NewLetterSection = async () => {
   const imageResult = await ssrImagefetch('/photos/p3OzJuT_Dks');
 
   return (
-    <div
+    <section
       className="h-[740px] flex flex-col items-center justify-center bg-cover bg-center text-white backdrop-opacity-[50%]"
       style={{ backgroundImage: `url(${imageResult?.urls?.full})` }}
     >
@@ -25,8 +25,8 @@ const SectionNewLetter = async () => {
         </p>
       </div>
       <NewsletterForm />
-    </div>
+    </section>
   );
 };
 
-export default SectionNewLetter;
+export default NewLetterSection;

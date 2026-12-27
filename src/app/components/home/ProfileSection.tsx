@@ -25,12 +25,12 @@ const ProfileCard = ({ id, title, imageUrl, description, className }: ProfileCar
   );
 };
 
-const SectiojnProfile = async () => {
+const ProfileSection = async () => {
   await connection();
   const randomProfile = shuffleArray(profiles);
 
   return (
-    <div className="flex flex-col content-start px-20">
+    <section className="flex flex-col content-start px-20">
       <h2 className="text-5xl font-normal leading-[1.5] tracking-[-0.015em] mt-[120px]">
         Snap photos and share like <br />
         naver before
@@ -47,8 +47,8 @@ const SectiojnProfile = async () => {
           />
         ))}
       </div>
-    </div>
+    </section>
   );
 };
 
-export default SectiojnProfile;
+export default ProfileSection;

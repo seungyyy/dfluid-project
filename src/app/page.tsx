@@ -1,21 +1,21 @@
 import { Suspense } from 'react';
 
-import SectionCardGrid from '~components/home/SectionCardGrid';
-import SectionNewLetter from '~components/home/SectionNewLetter';
-import SectionProfile from '~components/home/SectionProfile';
+import NewLetterSection from '~components/home/NewLetterSection';
+import PlaceSection from '~components/home/PlaceSection';
+import ProfileSection from '~components/home/ProfileSection';
 
 export default async function Home() {
   return (
-    <div className="flex flex-col justify-center h-full max-w-1680">
+    <main className="flex flex-col justify-center h-full max-w-1680">
       <Suspense fallback={<div>loading...</div>}>
-        <SectionProfile />
+        <ProfileSection />
       </Suspense>
       <Suspense fallback={<div>loading...</div>}>
-        <SectionNewLetter />
+        <NewLetterSection />
       </Suspense>
       <Suspense fallback={<div>loading...</div>}>
-        <SectionCardGrid />
+        <PlaceSection />
       </Suspense>
-    </div>
+    </main>
   );
 }
