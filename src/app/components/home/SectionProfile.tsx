@@ -1,6 +1,6 @@
 import { connection } from 'next/server';
 
-import { Card } from '~components/common/Card';
+import { Card } from '~components/common/atom/Card';
 import { profiles } from '~data/profiles';
 import { shuffleArray } from '~lib/utils';
 
@@ -30,7 +30,7 @@ const SectiojnProfile = async () => {
   const randomProfile = shuffleArray(profiles);
 
   return (
-    <div className="flex flex-col content-start">
+    <div className="flex flex-col content-start px-20">
       <h2 className="text-5xl font-normal leading-[1.5] tracking-[-0.015em] mt-[120px]">
         Snap photos and share like <br />
         naver before
