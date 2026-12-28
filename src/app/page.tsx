@@ -6,7 +6,7 @@ import ProfileSection from '~components/home/ProfileSection';
 
 export default async function Home() {
   return (
-    <main className="flex flex-col justify-center h-full max-w-1680">
+    <main className="flex flex-col">
       <Suspense fallback={<div>loading...</div>}>
         <ProfileSection />
       </Suspense>

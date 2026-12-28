@@ -1,6 +1,7 @@
 import { isEmpty } from 'lodash';
 
 import { Card } from '~components/common/atom/Card';
+import { cn } from '~lib/utils';
 
 import { usePlace } from './PlaceProvider';
 
@@ -17,14 +18,16 @@ const PlaceCard = ({ id, title, year, imageUrl, description }: PlaceCardProps) =
     <Card className="w-full min-h-[415px] rounded-[10px] px-[20px] pt-[15px] bg-gray-card">
       <div className="relative">
         <Card.Title className="font-montserrat text-[16px]">{title}</Card.Title>
-        <span className="absolute right-0 top-[50%] translate-y-[-50%] text-[16px]">{year}</span>
+        <span className="absolute right-0 top-[50%] translate-y-[-50%] font-montserrat text-[16px]">
+          {year}
+        </span>
       </div>
       <Card.Image
         className="w-full aspect-[360/227] rounded-[5px] mt-[9px]"
         src={imageUrl}
         alt={`place-${id}`}
         fill
-        sizes="(max-width: 639px) 100vw, (max-width: 1000px) 240px, (max-width: 1428px) 28vw, 360px"
+        sizes="(max-width: 639px) 65vw, (max-width: 1023px) 50vw, 25vw"
       />
       <Card.Content className="mt-[20px]">
         <p
@@ -56,11 +59,23 @@ export const FilterCards = () => {
   }
 
   return (
-    <ul className="mt-[40px] lg:mt-[67px] flex flex-col gap-[20px] sm:flex-row sm:overflow-x-auto sm:pb-[10px]">
+    <ul
+      tabIndex={0}
+      aria-label="Places"
+      className={cn(
+        'mt-[40px] lg:mt-[67px] gap-[20px]',
+        // 모바일: 화면 끝까지 흐르는 가로 캐러셀. 섹션 좌우 여백만큼 밀어내고 같은 값으로 되돌린다
+        'flex overflow-x-auto overscroll-x-contain snap-x snap-mandatory',
+        '_bleed-x pb-[10px]',
+        // sm 이상: 그리드. 캐러셀 설정을 전부 해제한다
+        'sm:grid sm:grid-cols-2 lg:grid-cols-4',
+        'sm:pb-0 sm:overflow-visible sm:snap-none'
+      )}
+    >
       {places.map((place, index) => (
         <li
           key={`place)${place.id}_${index}`}
-          className="w-full sm:w-[clamp(280px,28vw,400px)] sm:shrink-0"
+          className="w-[65%] shrink-0 snap-start sm:w-auto sm:shrink"
         >
           <PlaceCard {...place} />
         </li>

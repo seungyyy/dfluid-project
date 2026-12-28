@@ -76,8 +76,13 @@ export function NewsletterForm() {
   };
 
   return (
-    <form action={submitAction} className="max-w-[500px] mt-[106px] w-full text-center">
-      <label htmlFor="email">Subscribe to our newsletter</label>
+    <form
+      action={submitAction}
+      className="max-w-[500px] mt-[60px] lg:mt-[106px] w-full px-[20px] sm:px-0 text-center"
+    >
+      <label htmlFor="email" className="font-bold">
+        Subscribe to our newsletter
+      </label>
       <div className="mt-[16px] relative">
         <input
           id="email"
@@ -102,6 +107,7 @@ export function NewsletterForm() {
           type="submit"
           disabled={isPending || !isSuccess}
           className="absolute w-[56px] p-[12px] right-0 top-[50%] translate-y-[-50%] enabled:hover:cursor-pointer"
+          aria-label="전송"
         >
           <Image
             width={32}

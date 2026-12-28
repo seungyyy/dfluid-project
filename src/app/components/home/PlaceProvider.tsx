@@ -1,4 +1,4 @@
-import { includes } from 'lodash';
+import { includes, isNumber } from 'lodash';
 import { createContext, ReactNode, useContext, useState } from 'react';
 
 import {
@@ -16,7 +16,7 @@ interface PlaceContext {
   years: YearType[];
   places: PlaceType[];
   onClickRegion: (region: RegionType) => void;
-  onClickYear: (year: string | null) => void;
+  onClickYear: (year: number) => void;
 }
 
 export const PlaceContext = createContext<PlaceContext | null>(null);
@@ -44,10 +44,10 @@ export function PlaceProvider({ children }: { children: ReactNode }) {
     );
   };
 
-  const onClickYear = (year: string | null) => {
+  const onClickYear = (year: number) => {
     if (!year) return;
 
-    const numberYear = Number(year);
+    const numberYear = isNumber(year) ? year : Number(year);
     const maxYear = years[years.length - 1];
 
     if (!includes(YEARS, numberYear) || numberYear === maxYear) return;

@@ -4,6 +4,21 @@
 :root {
   --background: #ffffff;
   --foreground: #000000;
+
+  /* 섹션 좌우 여백. 시안(1680px)의 80px이 lg 이상 값이다. 컨테이너와 캐러셀이 같이 참조한다 */
+  --gutter: 20px;
+}
+
+@media (width >= 40rem) {
+  :root {
+    --gutter: 40px;
+  }
+}
+
+@media (width >= 64rem) {
+  :root {
+    --gutter: 80px;
+  }
 }
 
 @theme inline {
@@ -15,7 +30,6 @@
 body {
   background: var(--background);
   color: var(--foreground);
-  line-height: 1;
 }
 
 menu,
@@ -39,6 +53,65 @@ ul {
    * background-color의 transition을 극단적으로 길게 잡으면 자동완성 색이 끝내
    * 적용되지 않아, 원래의 반투명 배경과 블러가 유지된다.
    */
+  /*
+   * 섹션 콘텐츠 폭. 배경은 섹션이 전체 폭으로 깔고 이 래퍼가 콘텐츠만 가둔다.
+   * 1680px에서 좌우 80px을 빼면 1520px이라 시안과 동일하고,
+   * 그보다 넓은 화면에서는 배경을 끊지 않은 채 콘텐츠만 가운데 정렬로 멈춘다.
+   */
+  ._container {
+    width: 100%;
+    /* 콘텐츠 1520px + 좌우 패딩. max-width는 border-box 기준 바깥 폭이라 패딩을 더해야 한다 */
+    max-width: calc(1520px + var(--gutter) * 2);
+    margin-inline: auto;
+    padding-inline: var(--gutter);
+  }
+
+  /*
+   * 가로 스크롤 영역을 화면 끝까지 흘린다. 좌우 여백만큼 밀어낸 뒤 같은 값을 패딩으로
+   * 되돌려, 첫 카드가 본문과 같은 선에서 시작하게 한다. sm 이상에서는 스스로 해제한다.
+   */
+  ._bleed-x {
+    margin-inline: calc(var(--gutter) * -1);
+    padding-inline: var(--gutter);
+    scroll-padding-inline-start: var(--gutter);
+  }
+
+  @media (width >= 40rem) {
+    ._bleed-x {
+      margin-inline: 0;
+      padding-inline: 0;
+    }
+  }
+
+  /* 가로 스크롤은 유지하되 스크롤바만 숨긴다 */
+  ._no-scrollbar {
+    scrollbar-width: none;
+  }
+
+  ._no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+
+  /*
+   * 터치 기기에서 버튼의 히트 영역만 44px로 넓힌다.
+   * 실제 padding을 주면 rounded-full 배경까지 커지므로 투명한 가상 요소를 덮는다.
+   * 가상 요소는 이벤트 타깃이 되지 않아 onClick 동작은 그대로다.
+   * 적용 대상에 position: relative 가 필요하다.
+   */
+  @media (width < 64rem) {
+    ._touch-target::after {
+      content: '';
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 100%;
+      height: 100%;
+      min-width: 44px;
+      min-height: 44px;
+      transform: translate(-50%, -50%);
+    }
+  }
+
   ._autofill-glass:autofill,
   ._autofill-glass:autofill:hover,
   ._autofill-glass:autofill:focus {

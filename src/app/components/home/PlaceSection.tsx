@@ -7,7 +7,7 @@ import { PlaceProvider } from './PlaceProvider';
 const PlaceSection = () => {
   return (
     <PlaceProvider>
-      <section className="flex flex-col px-[20px] _tracking-base">
+      <section className="flex flex-col _container _tracking-base">
         <h3 className="text-3xl sm:text-4xl lg:text-5xl font-normal leading-[1.5] tracking-[-0.015em] mt-[60px] lg:mt-[120px]">
           Duis tincidunt ut ligula vitae mollis.
         </h3>
