@@ -5,6 +5,7 @@ import prettierRecommended from 'eslint-plugin-prettier/recommended';
 import reactRefresh from 'eslint-plugin-react-refresh';
 import testingLibrary from 'eslint-plugin-testing-library';
 import typescriptParser from '@typescript-eslint/parser';
+import vitest from '@vitest/eslint-plugin';
 import importPlugin from 'eslint-plugin-import';
 
 const eslintConfig = defineConfig([
@@ -182,9 +183,14 @@ const eslintConfig = defineConfig([
   // react-refresh 블록보다 뒤에 있어야 테스트 파일에서 off가 적용됩니다.
   {
     files: ['**/__tests__/**/*.[jt]s?(x)', '**/?(*.)+(spec|test).[jt]s?(x)'],
-    extends: [testingLibrary.configs['flat/react']],
+    extends: [testingLibrary.configs['flat/react'], vitest.configs.recommended],
     rules: {
-      'react-refresh/only-export-components': 'off'
+      'react-refresh/only-export-components': 'off',
+      // 이 프로젝트는 typed linting(parserOptions.project)을 쓰지 않는데
+      // valid-title은 타입 정보를 요구해 크래시한다. 켜려면 테스트 파일에 projectService가 필요하다.
+      'vitest/valid-title': 'off',
+      'vitest/expect-expect': 'warn',
+      'vitest/no-identical-title': 'error'
     }
   }
 ]);
