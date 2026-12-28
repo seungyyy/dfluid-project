@@ -1,3 +1,5 @@
+import { isEmpty } from 'lodash';
+
 import { Card } from '~components/common/atom/Card';
 
 import { usePlace } from './PlaceProvider';
@@ -14,8 +16,8 @@ const PlaceCard = ({ id, title, year, imageUrl, description }: PlaceCardProps) =
   return (
     <Card className="w-full min-h-[415px] rounded-[10px] px-[20px] pt-[15px] bg-gray-card">
       <div className="relative">
-        <Card.Title className="font-montserrat">{title}</Card.Title>
-        <span className="absolute right-0 top-[50%] translate-y-[-50%]">{year}</span>
+        <Card.Title className="font-montserrat text-[16px]">{title}</Card.Title>
+        <span className="absolute right-0 top-[50%] translate-y-[-50%] text-[16px]">{year}</span>
       </div>
       <Card.Image
         className="w-full aspect-[360/227] rounded-[5px] mt-[9px]"
@@ -38,6 +40,20 @@ const PlaceCard = ({ id, title, year, imageUrl, description }: PlaceCardProps) =
 
 export const FilterCards = () => {
   const { places } = usePlace();
+
+  if (isEmpty(places)) {
+    return (
+      <div
+        role="status"
+        className="mt-[40px] lg:mt-[67px] min-h-[415px] flex flex-col items-center justify-center gap-[8px] px-[20px] text-center rounded-[10px] border border-dashed border-gray-slider bg-gray-card"
+      >
+        <p className="font-montserrat text-[16px] font-bold">No places found</p>
+        <p className="font-montserrat text-[14px] text-black-text">
+          No place matches the selected region and period.
+        </p>
+      </div>
+    );
+  }
 
   return (
     <ul className="mt-[40px] lg:mt-[67px] flex flex-col gap-[20px] sm:flex-row sm:overflow-x-auto sm:pb-[10px]">
