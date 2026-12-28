@@ -4,7 +4,8 @@ export const PATTRRN_CONST = Object.freeze({
 
 export const STRING_CONST = Object.freeze({
   BLANK: '',
-  SLASH: '/'
+  SLASH: '/',
+  ALL: 'All'
 });
 
 export const MATCH_STATE_CONST = Object.freeze({

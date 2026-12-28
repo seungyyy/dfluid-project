@@ -2,6 +2,8 @@ export const REGIONS = ['All', 'Asia', 'Europe', 'America', 'Oceania'] as const;
 export type Region = (typeof REGIONS)[number];
 
 export const YEARS = [1000, 1300, 1700, 2000] as const;
+export const INIT_YEARS = [1000, 1300] as const;
+
 export type Year = (typeof YEARS)[number];
 
 export type Place = {
