@@ -13,21 +13,24 @@ function CardImage({
   alt = '',
   width,
   height,
+  fill,
   ...props
 }: ComponentProps<'img'> & {
   className?: string;
   src: string;
   alt?: string;
-  width: number;
-  height: number;
+  width?: number;
+  height?: number;
+  fill?: boolean;
 }) {
   return (
-    <div className={cn('relative w-full h-auto', className)}>
+    <div className={cn('relative', className)}>
       <Image
         src={src}
         alt={alt}
         width={width}
         height={height}
+        fill={fill}
         className={cn('object-cover', className)}
         {...props}
       />
@@ -40,7 +43,7 @@ function CardTitle({ className, ...props }: ComponentProps<'h3'>) {
 }
 
 function CardContent({ className, ...props }: ComponentProps<'div'>) {
-  return <div className={cn('text-neutral-700', className)} {...props} />;
+  return <div className={cn(className)} {...props} />;
 }
 
 export const Card = Object.assign(CardRoot, {

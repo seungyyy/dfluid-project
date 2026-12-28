@@ -26,7 +26,12 @@ export function PlaceProvider({ children }: { children: ReactNode }) {
 
   const onClickRegion = (region) => {
     setRegion(region);
-    setFilterPlace((places) => places.filter((filterPlace) => filterPlace.region === region));
+    setFilterPlace(() =>
+      places.filter((filterPlace) => {
+        console.log(filterPlace.region, region, 'region');
+        return filterPlace.region === region;
+      })
+    );
   };
 
   const onClickYear = (year) => {
@@ -41,20 +46,15 @@ export function PlaceProvider({ children }: { children: ReactNode }) {
       setYears([1000]);
       setFilterPlace((places) => places.filter((filterPlace) => filterPlace.year <= year));
     } else {
-      const minYear = years[0];
-
-      const newYears =
-        maxYear < numberYear
-          ? YEARS.filter((year) => year <= numberYear)
-          : [minYear, numberYear as YearType];
+      const newYears = YEARS.filter((year) => year <= numberYear);
 
       setYears(newYears);
-      setFilterPlace((places) =>
+      setFilterPlace(() =>
         places.filter((filterPlace) => {
           const prevYear = newYears[0];
-          const nextYear = newYears[1];
+          const nextYear = newYears[newYears.length - 1];
 
-          return prevYear <= filterPlace.year || filterPlace.year >= nextYear;
+          return prevYear <= filterPlace.year && filterPlace.year <= nextYear;
         })
       );
     }
