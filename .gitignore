@@ -12,6 +12,9 @@
 # testing
 /coverage
 
+# lint cache
+.eslintcache
+
 # next.js
 /.next/
 /out/
