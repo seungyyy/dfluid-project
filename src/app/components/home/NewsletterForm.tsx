@@ -119,7 +119,7 @@ export function NewsletterForm() {
   return (
     <form
       action={submitAction}
-      className="max-w-[500px] mt-[60px] lg:mt-[106px] w-full px-[20px] sm:px-0 text-center"
+      className="max-w-[500px] mt-[60px] lg:mt-[101px] w-full px-[20px] sm:px-0 text-center"
     >
       <label htmlFor="email" className="font-bold leading-[1.2]">
         Subscribe to our newsletter
@@ -163,7 +163,7 @@ export function NewsletterForm() {
         id="newsletter-message"
         aria-live="polite"
         className={cn(
-          'mt-[9px] h-[20px] text-sm text-left ml-[16px] leading-[20px]',
+          'mt-[9px] h-[20px] text-sm text-left ml-[16px] leading-[1.2]',
           'transition-opacity',
           isSubscribed ? 'text-green-valid' : 'text-red-invalid',
           message ? 'opacity-100' : 'opacity-0'
