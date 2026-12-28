@@ -7,7 +7,7 @@
     "move": "cp -r .next/static .next/standalone/.next/ && cp -r .next/standalone dist/ && cd dist/standalone && mv * .next ../",
     "dev": "env-cmd -e dev next dev",
     "copy": "cp -r public .env-cmdrc.json dist/",
-    "build": "env-cmd -e prod next build && yarn initial && yarn copy && yarn move",
+    "build": "next build && yarn initial && yarn copy && yarn move",
     "build-test": "env-cmd -e prod next build",
     "start": "env-cmd -e dev next start",
     "lint": "eslint",
