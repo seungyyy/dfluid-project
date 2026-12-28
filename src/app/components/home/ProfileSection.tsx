@@ -118,7 +118,7 @@ const ProfileSection = () => {
     <section className="flex flex-col content-start _container _tracking-base pb-[60px] lg:pb-[110px]">
       <h2 className="text-3xl sm:text-4xl lg:text-5xl font-normal leading-[1.5] mt-[60px] lg:mt-[120px]">
         Snap photos and share like <br className="hidden lg:inline" />
-        naver before
+        never before
       </h2>
       {/* Suspense는 DOM 노드를 만들지 않아, 그리드 컨테이너를 셸에 남긴 채 카드만 스트리밍할 수 있다 */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 mt-[40px] lg:mt-[70px] gap-[20px]">

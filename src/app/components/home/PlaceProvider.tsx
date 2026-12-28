@@ -1,4 +1,4 @@
-import { includes, isNumber } from 'lodash';
+import { includes } from 'lodash';
 import { createContext, ReactNode, useContext, useState } from 'react';
 
 import {
@@ -12,7 +12,7 @@ import {
 import { STRING_CONST } from '~helper/const';
 
 interface PlaceContext {
-  region: RegionType | 'All';
+  region: RegionType;
   years: YearType[];
   places: PlaceType[];
   onClickRegion: (region: RegionType) => void;
@@ -21,53 +21,39 @@ interface PlaceContext {
 
 export const PlaceContext = createContext<PlaceContext | null>(null);
 
+/*
+ * 지역과 연도를 함께 적용하는 유일한 지점.
+ * 규칙이 여러 핸들러에 복제되면 한쪽만 고쳤을 때 서로 어긋나므로 여기로 모은다.
+ * 'All'은 실제 지역 값이 아니라 "지역 조건 없음"을 뜻하므로 지역 비교에서 제외한다.
+ * 연도는 슬라이더 성격상 상한만 있고 하한은 없다.
+ */
+const filterPlaces = (region: RegionType, years: readonly number[]) => {
+  const maxYear = years[years.length - 1];
+
+  return places.filter(
+    (place) => (region === STRING_CONST.ALL || place.region === region) && place.year <= maxYear
+  );
+};
+
 export function PlaceProvider({ children }: { children: ReactNode }) {
-  const initPlace = places.filter((places) => {
-    return INIT_YEARS[0] <= places.year && places.year <= INIT_YEARS[1];
-  });
-
-  const [region, setRegion] = useState<RegionType | 'All'>('All');
+  const [region, setRegion] = useState<RegionType>(STRING_CONST.ALL);
   const [years, setYears] = useState<YearType[]>([...INIT_YEARS]);
-  const [filterPlace, setFilterPlace] = useState(initPlace);
+  const [filterPlace, setFilterPlace] = useState(() => filterPlaces(STRING_CONST.ALL, INIT_YEARS));
 
-  const onClickRegion = (region: RegionType) => {
-    setRegion(region);
-
-    if (region === STRING_CONST.ALL) {
-      setFilterPlace(places);
-      return;
-    }
-
-    setFilterPlace(() =>
-      places.filter((filterPlace) => {
-        return filterPlace.region === region;
-      })
-    );
+  const onClickRegion = (nextRegion: RegionType) => {
+    setRegion(nextRegion);
+    setFilterPlace(filterPlaces(nextRegion, years));
   };
 
   const onClickYear = (year: number) => {
-    if (!year) return;
+    // YEARS 밖의 값이 들어오는 경로는 없지만, 크로스 체크로 빠르게 빠져나간다.
+    // 이미 선택된 최대 연도를 다시 누른 경우도 결과가 같으므로 다시 계산하지 않는다.
+    if (!includes(YEARS, year) || year === years[years.length - 1]) return;
 
-    const numberYear = isNumber(year) ? year : Number(year);
-    const maxYear = years[years.length - 1];
+    const nextYears = YEARS.filter((candidate) => candidate <= year);
 
-    if (!includes(YEARS, numberYear) || numberYear === maxYear) return;
-
-    if (numberYear === 1000) {
-      setYears([1000]);
-      setFilterPlace((places) => places.filter((filterPlace) => filterPlace.year <= numberYear));
-    } else {
-      const newYears = YEARS.filter((year) => year <= numberYear);
-
-      setYears(newYears);
-      setFilterPlace(() =>
-        places.filter((filterPlace) => {
-          const nextYear = newYears[newYears.length - 1];
-
-          return filterPlace.year <= nextYear;
-        })
-      );
-    }
+    setYears(nextYears);
+    setFilterPlace(filterPlaces(region, nextYears));
   };
 
   return (

@@ -15,21 +15,21 @@ type PlaceCardProps = {
 
 const PlaceCard = ({ id, title, year, imageUrl, description }: PlaceCardProps) => {
   return (
-    <Card className="w-full min-h-[415px] rounded-[10px] px-[20px] pt-[15px] bg-gray-card">
-      <div className="relative">
-        <Card.Title className="font-montserrat text-[16px]">{title}</Card.Title>
-        <span className="absolute right-0 top-[50%] translate-y-[-50%] font-montserrat text-[16px]">
+    <Card className="w-full min-h-[415px] rounded-[10px] px-[20px] pt-[15px] pb-[23px] bg-gray-card">
+      <div className="relative mb-[9px]">
+        <Card.Title className="font-montserrat text-[16px] leading-none">{title}</Card.Title>
+        <span className="absolute right-0 top-[50%] translate-y-[-50%] font-montserrat text-[16px] leading-none">
           {year}
         </span>
       </div>
       <Card.Image
-        className="w-full aspect-[360/227] rounded-[5px] mt-[9px]"
+        className="w-full aspect-[360/227] rounded-[5px] "
         src={imageUrl}
         alt={`place-${id}`}
         fill
-        sizes="(max-width: 639px) 65vw, (max-width: 1023px) 50vw, 25vw"
+        sizes="(max-width: 639px) 220px, (max-width: 1023px) 280px, 360px"
       />
-      <Card.Content className="mt-[20px]">
+      <Card.Content className="mt-[19.89px]">
         <p
           className="font-montserrat _ellipsis text-[14px]"
           style={{ display: '-webkit-box', WebkitBoxOrient: 'vertical', WebkitLineClamp: 6 }}
@@ -41,14 +41,14 @@ const PlaceCard = ({ id, title, year, imageUrl, description }: PlaceCardProps) =
   );
 };
 
-export const FilterCards = () => {
+export const PlaceCards = () => {
   const { places } = usePlace();
 
   if (isEmpty(places)) {
     return (
       <div
         role="status"
-        className="mt-[40px] lg:mt-[67px] min-h-[415px] flex flex-col items-center justify-center gap-[8px] px-[20px] text-center rounded-[10px] border border-dashed border-gray-slider bg-gray-card"
+        className="mt-[40px] lg:mt-[67px] min-h-[415px] max-w-[260px] lg:max-w-[400px] flex flex-col items-center justify-center gap-[8px] px-[20px] text-center rounded-[10px] border border-dashed border-gray-slider bg-gray-card"
       >
         <p className="font-montserrat text-[16px] font-bold">No places found</p>
         <p className="font-montserrat text-[14px] text-black-text">
@@ -63,19 +63,23 @@ export const FilterCards = () => {
       tabIndex={0}
       aria-label="Places"
       className={cn(
-        'mt-[40px] lg:mt-[67px] gap-[20px]',
-        // 모바일: 화면 끝까지 흐르는 가로 캐러셀. 섹션 좌우 여백만큼 밀어내고 같은 값으로 되돌린다
+        'mt-[40px] lg:mt-[67px] gap-[40px]',
+        // 전 구간 단일 행 가로 캐러셀. _bleed-x가 섹션 좌우 여백만큼 밀어내고 같은 값으로
+        // 되돌려, 첫 카드는 본문 선에 맞추고 열의 끝은 화면 밖으로 흘려보낸다
         'flex overflow-x-auto overscroll-x-contain snap-x snap-mandatory',
-        '_bleed-x pb-[10px]',
-        // sm 이상: 그리드. 캐러셀 설정을 전부 해제한다
-        'sm:grid sm:grid-cols-2 lg:grid-cols-4',
-        'sm:pb-0 sm:overflow-visible sm:snap-none'
+        '_bleed-x pb-[10px]'
       )}
     >
       {places.map((place, index) => (
         <li
           key={`place)${place.id}_${index}`}
-          className="w-[65%] shrink-0 snap-start sm:w-auto sm:shrink"
+          /*
+           * 카드 폭은 퍼센트가 아니라 고정값이다. 퍼센트로 두면 브레이크포인트 경계에서
+           * 폭이 역전된다(639px의 65%는 389px인데 640px의 45%는 252px이다).
+           * lg의 400px이 시안(1680px) 기준값이다. 4열이면 400×4 + 20×3 = 1660px이라
+           * 콘텐츠 폭 1520px을 넘기는데, 이 초과분이 우측으로 흘러나가는 것이 의도다.
+           */
+          className="w-[260px] sm:w-[320px] lg:w-[400px] shrink-0 snap-start"
         >
           <PlaceCard {...place} />
         </li>

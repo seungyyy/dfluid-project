@@ -1,13 +1,13 @@
 'use client';
 
-import { FilterCards } from './PlaceCards';
+import { PlaceCards } from './PlaceCards';
 import { FilterRegion, FilterYear } from './PlaceCategory';
 import { PlaceProvider } from './PlaceProvider';
 
 const PlaceSection = () => {
   return (
     <PlaceProvider>
-      <section className="flex flex-col _container _tracking-base">
+      <section className="flex flex-col _container _tracking-base pb-[80px]">
         <h3 className="text-3xl sm:text-4xl lg:text-5xl font-normal leading-[1.5] tracking-[-0.015em] mt-[60px] lg:mt-[120px]">
           Duis tincidunt ut ligula vitae mollis.
         </h3>
@@ -15,7 +15,7 @@ const PlaceSection = () => {
           <FilterRegion />
           <FilterYear />
         </div>
-        <FilterCards />
+        <PlaceCards />
       </section>
     </PlaceProvider>
   );
