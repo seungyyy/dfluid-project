@@ -79,19 +79,7 @@ yarn dev
 
 ### 2-1. 환경변수
 
-`.env-cmdrc.json`은 API 키를 담고 있어 저장소에 포함하지 않았습니다. 루트에 아래 형식으로 만들어 주세요.
-
-```json
-{
-  "dev": {
-    "PORT": "3000",
-    "NEXT_PUBLIC_ENV": "local",
-    "NEXT_PUBLIC_IMAGE_API_URL": "https://api.unsplash.com",
-    "NEXT_PUBLIC_IMAGE_ACCESS_KEY": "<Unsplash Access Key>",
-    "NEXT_PUBLIC_IMAGE_ID": "<사진 ID>"
-  }
-}
-```
+환경변수는 API 키를 담고 있어 저장소에 포함하지 않았습니다. 루트에 아래 형식으로 만들어 주세요.
 
 > Access Key는 [Unsplash Developers](https://unsplash.com/developers)에서 앱을 등록하면 발급됩니다.
 > 키 없이 실행하면 배경 이미지 섹션(`NewLetterSection`)이 fetch 단계에서 예외를 던집니다.
