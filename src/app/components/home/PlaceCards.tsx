@@ -15,10 +15,10 @@ type PlaceCardProps = {
 
 const PlaceCard = ({ id, title, year, imageUrl, description }: PlaceCardProps) => {
   return (
-    <Card className="w-full min-h-[415px] rounded-[10px] px-[20px] pt-[15px] pb-[23px] bg-gray-card">
+    <Card className="w-full min-h-[415px] lg:min-h-[415px] rounded-[10px] px-[20px] pt-[15px] pb-[23px] bg-gray-card">
       <div className="relative mb-[9px]">
-        <Card.Title className="font-montserrat text-[16px] leading-none">{title}</Card.Title>
-        <span className="absolute right-0 top-[50%] translate-y-[-50%] font-montserrat text-[16px] leading-none">
+        <Card.Title className="font-montserrat text-[16px] leading-[1.2]">{title}</Card.Title>
+        <span className="absolute right-0 top-[50%] translate-y-[-50%] font-montserrat text-[16px] leading-[1.2]">
           {year}
         </span>
       </div>
@@ -31,7 +31,7 @@ const PlaceCard = ({ id, title, year, imageUrl, description }: PlaceCardProps) =
       />
       <Card.Content className="mt-[19.89px]">
         <p
-          className="font-montserrat _ellipsis text-[14px]"
+          className="font-montserrat _ellipsis text-[14px] leading-[1.2]"
           style={{ display: '-webkit-box', WebkitBoxOrient: 'vertical', WebkitLineClamp: 6 }}
         >
           {description}
@@ -48,7 +48,7 @@ export const PlaceCards = () => {
     return (
       <div
         role="status"
-        className="mt-[40px] lg:mt-[67px] min-h-[415px] max-w-[260px] lg:max-w-[400px] flex flex-col items-center justify-center gap-[8px] px-[20px] text-center rounded-[10px] border border-dashed border-gray-slider bg-gray-card"
+        className="mt-[40px] lg:mt-[67px] min-h-[415px] lg:min-h-[415px] flex flex-col items-center justify-center gap-[8px] px-[20px] text-center rounded-[10px] border border-dashed border-gray-slider bg-gray-card"
       >
         <p className="font-montserrat text-[16px] font-bold">No places found</p>
         <p className="font-montserrat text-[14px] text-black-text">

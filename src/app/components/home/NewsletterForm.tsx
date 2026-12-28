@@ -121,7 +121,7 @@ export function NewsletterForm() {
       action={submitAction}
       className="max-w-[500px] mt-[60px] lg:mt-[106px] w-full px-[20px] sm:px-0 text-center"
     >
-      <label htmlFor="email" className="font-bold leading-none">
+      <label htmlFor="email" className="font-bold leading-[1.2]">
         Subscribe to our newsletter
       </label>
       <div className="mt-[16px] relative">
@@ -134,7 +134,7 @@ export function NewsletterForm() {
           className={cn(
             'h-[50px] w-full rounded-[7px] border px-[8px] py-[16px] bg-black-input_bg',
             'outline-none transition-colors text-white backdrop-blur-[5px]',
-            '_autofill-glass leading-none',
+            '_autofill-glass leading-[1.2]',
             BORDER_BY_STATE[borderState]
           )}
           value={email}

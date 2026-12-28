@@ -19,7 +19,7 @@ export const FilterRegion = () => {
             type="button"
             aria-pressed={region === value}
             onClick={() => onClickRegion(value)}
-            className="relative w-full h-full px-[14px] sm:px-0 text-[14px] sm:text-base leading-none cursor-pointer rounded-full _touch-target aria-pressed:bg-black aria-pressed:text-white"
+            className="relative w-full h-full px-[14px] sm:px-0 text-[14px] sm:text-base leading-[1.2] cursor-pointer rounded-full _touch-target aria-pressed:bg-black aria-pressed:text-white"
           >
             {value}
           </button>
@@ -49,7 +49,7 @@ export const FilterYear = () => {
             type="button"
             aria-label={`Up to ${value}`}
             aria-pressed={includes(years, value)}
-            className="relative z-10 w-[40px] h-[40px] cursor-pointer rounded-full bg-gray-slider text-[14px] tracking-normal leading-none text-white _touch-target aria-pressed:bg-black aria-pressed:text-white"
+            className="relative z-10 w-[40px] h-[40px] cursor-pointer rounded-full bg-gray-slider text-[14px] tracking-normal leading-[1.2] text-white _touch-target aria-pressed:bg-black aria-pressed:text-white"
             onClick={() => onClickYear(value)}
           >
             {value}
