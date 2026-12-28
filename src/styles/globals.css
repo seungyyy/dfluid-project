@@ -12,10 +12,6 @@
   --font-sans: var(--font-exo-2);
 }
 
-html {
-  font-size: 62.5%;
-}
-
 body {
   background: var(--background);
   color: var(--foreground);
@@ -31,5 +27,8 @@ ul {
 @layer component {
   ._ellipsis {
     @apply text-ellipsis overflow-hidden wrap-break-word;
+  }
+  ._tracking-base {
+    @apply tracking-[-0.015em];
   }
 }

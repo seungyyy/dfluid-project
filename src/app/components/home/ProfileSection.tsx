@@ -9,17 +9,22 @@ type ProfileCardProps = {
   title: string;
   imageUrl: string;
   description: string;
-  className?: string;
 };
 
-const ProfileCard = ({ id, title, imageUrl, description, className }: ProfileCardProps) => {
+const ProfileCard = ({ id, title, imageUrl, description }: ProfileCardProps) => {
   return (
-    <Card className={className}>
+    <Card>
       <Card.Image src={imageUrl} alt={`profile-${id}`} width={108} height={108} />
-      <Card.Title>{title}</Card.Title>
+      <Card.Title className="font-montserrat font-bold text-2xl leading-[36px] mt-[40px]">
+        {title}
+      </Card.Title>
       <Card.Content>
-        <p>{description}</p>
-        <button>LEARN MORE</button>
+        <p className="font-montserrat text-lg leading-[30px] text-black-text mt-[24px]">
+          {description}
+        </p>
+        <button className="text-lg font-bold leading-[30px] text-blue-link hover:text-blue-hover mt-[24px]">
+          LEARN MORE
+        </button>
       </Card.Content>
     </Card>
   );
@@ -30,16 +35,15 @@ const ProfileSection = async () => {
   const randomProfile = shuffleArray(profiles);
 
   return (
-    <section className="flex flex-col content-start px-20">
-      <h2 className="text-5xl font-normal leading-[1.5] tracking-[-0.015em] mt-[120px]">
+    <section className="flex flex-col content-start px-20  _tracking-base pb-[110px]">
+      <h2 className="text-5xl font-normal leading-[1.5] mt-[120px]">
         Snap photos and share like <br />
         naver before
       </h2>
-      <div className="flex mt-[70px]">
+      <div className="flex mt-[70px] gap-[20px]">
         {randomProfile.map((profile, index) => (
           <ProfileCard
-            className={randomProfile.length - 1 !== index ? '' : 'mr-[20px]'}
-            key={profile.id}
+            key={`profile_${profile.id}_index`}
             id={profile.id}
             title={profile.title}
             imageUrl={profile.imageUrl}
