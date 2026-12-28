@@ -3,7 +3,11 @@
 디자인 시안(1680px 기준)을 **Next.js 16 App Router**로 구현한 랜딩 페이지 과제입니다.
 서버/클라이언트 경계를 최소 단위로 나누고, 반응형 레이아웃과 폼 검증을 라이브러리 없이 직접 설계했습니다.
 
+<<<<<<< HEAD
 - **배포:** https://dfluid-project-two.vercel.app
+=======
+- **배포:** https://dfluid-project-seungyyys-projects.vercel.app
+>>>>>>> refs/remotes/origin/main
 - **저장소:** https://github.com/seungyyy/dfluid-project
 
 <!-- TODO: 스크린샷 또는 데모 GIF -->
