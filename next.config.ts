@@ -10,7 +10,6 @@ const nextConfig: NextConfig = {
   partialPrefetching: true,
   serverExternalPackages: ['sharp', 'lodash'],
   httpAgentOptions: { keepAlive: true },
-  output: 'standalone',
   compiler: {
     removeConsole: process.env.NEXT_PUBLIC_ENV === 'prod' ? true : false
   },
@@ -19,7 +18,6 @@ const nextConfig: NextConfig = {
     qualities: [75, 100], // Next.js 16은 기본 [75] 제한이 있어 원하는 quality를 배열에 포함
     minimumCacheTTL: 2678400 // 31 days
   },
-  distDir: 'dist',
   turbopack: {
     rules: {
       '*.css': {
