@@ -13,8 +13,8 @@ interface PlaceContext {
   region: RegionType | 'All';
   years: YearType[];
   places: PlaceType[];
-  onClickRegion: (region) => void;
-  onClickYear: (year) => void;
+  onClickRegion: (region: RegionType) => void;
+  onClickYear: (year: string | null) => void;
 }
 
 export const PlaceContext = createContext<PlaceContext | null>(null);
@@ -24,7 +24,7 @@ export function PlaceProvider({ children }: { children: ReactNode }) {
   const [years, setYears] = useState<YearType[]>([1000, 1300]);
   const [filterPlace, setFilterPlace] = useState(places);
 
-  const onClickRegion = (region) => {
+  const onClickRegion = (region: RegionType) => {
     setRegion(region);
     setFilterPlace(() =>
       places.filter((filterPlace) => {
@@ -34,7 +34,7 @@ export function PlaceProvider({ children }: { children: ReactNode }) {
     );
   };
 
-  const onClickYear = (year) => {
+  const onClickYear = (year: string | null) => {
     if (!year) return;
 
     const numberYear = Number(year);
@@ -44,7 +44,7 @@ export function PlaceProvider({ children }: { children: ReactNode }) {
 
     if (numberYear === 1000) {
       setYears([1000]);
-      setFilterPlace((places) => places.filter((filterPlace) => filterPlace.year <= year));
+      setFilterPlace((places) => places.filter((filterPlace) => filterPlace.year <= numberYear));
     } else {
       const newYears = YEARS.filter((year) => year <= numberYear);
 

@@ -31,4 +31,22 @@ ul {
   ._tracking-base {
     @apply tracking-[-0.015em];
   }
+
+  /*
+   * 브라우저 자동완성은 UA 스타일시트에서 background-color를 불투명한 색으로
+   * !important 지정한다. UA origin의 !important는 author origin보다 우선하므로
+   * 덮어쓸 수 없고, 그 결과 반투명 배경 너머로 보이던 backdrop-filter가 가려진다.
+   * background-color의 transition을 극단적으로 길게 잡으면 자동완성 색이 끝내
+   * 적용되지 않아, 원래의 반투명 배경과 블러가 유지된다.
+   */
+  ._autofill-glass:autofill,
+  ._autofill-glass:autofill:hover,
+  ._autofill-glass:autofill:focus {
+    /* color도 UA 쪽에서 !important라 text-* 유틸리티로는 바꿀 수 없다 */
+    -webkit-text-fill-color: #fff;
+    caret-color: #fff;
+    transition:
+      background-color 9999s ease-in-out 0s,
+      border-color 150ms ease-in-out;
+  }
 }
