@@ -4,8 +4,8 @@ import { size } from 'lodash';
 import Image from 'next/image';
 import { ChangeEvent, useActionState, useState } from 'react';
 
-import { MATCH_STATE_CONST, MatchState, PATTRRN_CONST, STRING_CONST } from '~helper/const';
-import { cn } from '~lib/utils';
+import { cn, getMatchState } from 'src/utils/utils';
+import { MATCH_STATE_CONST, MatchState, STRING_CONST } from '~helper/const';
 
 type NewsletterState = {
   error: string | null;
@@ -21,14 +21,6 @@ const BORDER_BY_STATE: Record<MatchState, string> = {
   [MATCH_STATE_CONST.INIT]: 'border-white',
   [MATCH_STATE_CONST.SUCCESS]: 'border-green-valid hover:border-green-valid',
   [MATCH_STATE_CONST.ERROR]: 'border-red-invalid hover:border-red-invalid'
-};
-
-const getMatchState = (value: string): MatchState => {
-  if (size(value) === 0) return MATCH_STATE_CONST.INIT;
-
-  const match = PATTRRN_CONST.EMAIL.exec(value);
-
-  return match ? MATCH_STATE_CONST.SUCCESS : MATCH_STATE_CONST.ERROR;
 };
 
 export async function updatEmail(

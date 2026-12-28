@@ -1,3 +1,5 @@
+'use cache';
+
 import { STRING_CONST } from '~helper/const/index';
 
 export const ssrImagefetch = async (url: string = STRING_CONST.BLANK) => {

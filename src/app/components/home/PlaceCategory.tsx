@@ -1,5 +1,5 @@
 import { includes, indexOf } from 'lodash';
-import { BaseSyntheticEvent, CSSProperties } from 'react';
+import { CSSProperties } from 'react';
 
 import { REGIONS, YEARS } from '~data/places';
 

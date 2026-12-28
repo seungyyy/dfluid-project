@@ -1,7 +1,7 @@
 import { isEmpty } from 'lodash';
 
+import { cn } from 'src/utils/utils';
 import { Card } from '~components/common/atom/Card';
-import { cn } from '~lib/utils';
 
 import { usePlace } from './PlaceProvider';
 

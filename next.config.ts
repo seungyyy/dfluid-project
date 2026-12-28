@@ -8,7 +8,17 @@ const nextConfig: NextConfig = {
   },
   cacheComponents: true,
   partialPrefetching: true,
-  serverExternalPackages: ['sharp'],
+  serverExternalPackages: ['sharp', 'lodash'],
+  httpAgentOptions: { keepAlive: true },
+  output: 'standalone',
+  compiler: {
+    removeConsole: process.env.NEXT_PUBLIC_ENV === 'prod' ? true : false
+  },
+  images: {
+    formats: ['image/avif', 'image/webp'],
+    qualities: [75, 100], // Next.js 16은 기본 [75] 제한이 있어 원하는 quality를 배열에 포함
+    minimumCacheTTL: 2678400 // 31 days
+  },
 
   turbopack: {
     rules: {

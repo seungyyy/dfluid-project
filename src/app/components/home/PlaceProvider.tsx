@@ -27,7 +27,7 @@ export function PlaceProvider({ children }: { children: ReactNode }) {
   });
 
   const [region, setRegion] = useState<RegionType | 'All'>('All');
-  const [years, setYears] = useState<YearType[]>([1000, 1300]);
+  const [years, setYears] = useState<YearType[]>([...INIT_YEARS]);
   const [filterPlace, setFilterPlace] = useState(initPlace);
 
   const onClickRegion = (region: RegionType) => {
@@ -35,6 +35,7 @@ export function PlaceProvider({ children }: { children: ReactNode }) {
 
     if (region === STRING_CONST.ALL) {
       setFilterPlace(places);
+      return;
     }
 
     setFilterPlace(() =>
@@ -61,10 +62,9 @@ export function PlaceProvider({ children }: { children: ReactNode }) {
       setYears(newYears);
       setFilterPlace(() =>
         places.filter((filterPlace) => {
-          const prevYear = newYears[0];
           const nextYear = newYears[newYears.length - 1];
 
-          return prevYear <= filterPlace.year && filterPlace.year <= nextYear;
+          return filterPlace.year <= nextYear;
         })
       );
     }
