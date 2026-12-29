@@ -31,7 +31,7 @@ const PlaceCard = ({ id, title, year, imageUrl, description }: PlaceCardProps) =
       />
       <Card.Content className="mt-[19.89px]">
         <p
-          className="font-montserrat _ellipsis text-[14px] leading-[1.2]"
+          className="font-montserrat _ellipsis text-[14px] leading-[1.2] pl-[3px]"
           style={{ display: '-webkit-box', WebkitBoxOrient: 'vertical', WebkitLineClamp: 6 }}
         >
           {description}
@@ -67,7 +67,7 @@ export const PlaceCards = () => {
         // 전 구간 단일 행 가로 캐러셀. _bleed-x가 섹션 좌우 여백만큼 밀어내고 같은 값으로
         // 되돌려, 첫 카드는 본문 선에 맞추고 열의 끝은 화면 밖으로 흘려보낸다
         'flex overflow-x-auto overscroll-x-contain snap-x snap-mandatory',
-        '_bleed-x pb-[10px]'
+        '_bleed-x'
       )}
     >
       {places.map((place, index) => (
