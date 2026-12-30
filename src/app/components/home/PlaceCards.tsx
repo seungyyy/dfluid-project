@@ -1,7 +1,7 @@
 import { isEmpty } from 'lodash';
 
-import { cn } from 'src/utils/utils';
 import { Card } from '~components/common/atom/Card';
+import { cn } from '~lib/utils';
 
 import { usePlace } from './PlaceProvider';
 
@@ -22,13 +22,15 @@ const PlaceCard = ({ id, title, year, imageUrl, description }: PlaceCardProps) =
           {year}
         </span>
       </div>
-      <Card.Image
-        className="w-full aspect-[360/227] rounded-[5px] "
-        src={imageUrl}
-        alt={`place-${id}`}
-        fill
-        sizes="(max-width: 639px) 220px, (max-width: 1023px) 280px, 360px"
-      />
+      <div className="relative w-full aspect-[360/227]">
+        <Card.Image
+          className="rounded-[5px] "
+          src={imageUrl}
+          alt={`place-${id}`}
+          fill
+          sizes="(max-width: 639px) 220px, (max-width: 1023px) 280px, 360px"
+        />
+      </div>
       <Card.Content className="mt-[19.89px]">
         <p
           className="font-montserrat _ellipsis text-[14px] leading-[1.2] pl-[3px]"
@@ -70,9 +72,9 @@ export const PlaceCards = () => {
         '_bleed-x'
       )}
     >
-      {places.map((place, index) => (
+      {places.map((place) => (
         <li
-          key={`place)${place.id}_${index}`}
+          key={`place_${place.id}`}
           /*
            * 카드 폭은 퍼센트가 아니라 고정값이다. 퍼센트로 두면 브레이크포인트 경계에서
            * 폭이 역전된다(639px의 65%는 389px인데 640px의 45%는 252px이다).

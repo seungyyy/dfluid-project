@@ -1,7 +1,7 @@
 import Image from 'next/image';
 import { ComponentProps } from 'react';
 
-import { cn } from 'src/utils/utils';
+import { cn } from '~lib/utils';
 
 function CardRoot({ className, ...props }: ComponentProps<'article'>) {
   return <article className={cn('flex flex-col', className)} {...props} />;
@@ -26,18 +26,16 @@ function CardImage({
   quality?: number | `${number}` | undefined;
 }) {
   return (
-    <div className={cn('relative', className)}>
-      <Image
-        src={src}
-        alt={alt}
-        width={width}
-        height={height}
-        fill={fill}
-        className={cn('object-cover', className)}
-        quality={quality}
-        {...props}
-      />
-    </div>
+    <Image
+      src={src}
+      alt={alt}
+      width={width}
+      height={height}
+      fill={fill}
+      className={cn('object-cover', className)}
+      quality={quality}
+      {...props}
+    />
   );
 }
 
@@ -46,7 +44,7 @@ function CardTitle({ className, ...props }: ComponentProps<'h3'>) {
 }
 
 function CardContent({ className, ...props }: ComponentProps<'div'>) {
-  return <div className={cn(className)} {...props} />;
+  return <div className={className} {...props} />;
 }
 
 export const Card = Object.assign(CardRoot, {

@@ -1,5 +1,5 @@
-import { ssrImagefetch } from 'src/utils/handler';
 import { NewsletterForm } from '~components/home/NewsletterForm';
+import { ssrImagefetch } from '~lib/handler';
 
 const NewLetterSection = async () => {
   const imageResult = await ssrImagefetch(`/photos/${process.env.NEXT_PUBLIC_IMAGE_ID}`);

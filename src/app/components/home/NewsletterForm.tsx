@@ -3,8 +3,8 @@
 import Image from 'next/image';
 import { ChangeEvent, useActionState, useEffect, useState } from 'react';
 
-import { cn, getMatchState } from 'src/utils/utils';
 import { MATCH_STATE_CONST, MatchState, STRING_CONST } from '~helper/const';
+import { cn, getMatchState } from '~lib/utils';
 
 type NewsletterState = {
   error: string | null;
