@@ -9,9 +9,16 @@ const INIT_MAX_YEAR = INIT_YEARS[INIT_YEARS.length - 1];
 /*
  * 기대값을 제목 문자열로 하드코딩하지 않고 데이터 모듈에서 도출한다.
  * places.ts가 바뀌어도 "필터 규칙"을 검증한다는 의도가 유지된다.
+ * 노출 순서는 선언 순서가 아니라 연도 오름차순이므로 기대값도 같은 규칙으로 정렬한다.
  */
 const titlesMatching = (predicate: (place: Place) => boolean) =>
-  places.filter(predicate).map((place) => place.title);
+  places
+    .filter(predicate)
+    .sort((a, b) => a.year - b.year)
+    .map((place) => place.title);
+
+const renderedYears = () =>
+  renderedTitles().map((title) => places.find((place) => place.title === title)?.year);
 
 const renderedTitles = () =>
   within(screen.getByRole('list', { name: 'Places' }))
@@ -74,6 +81,18 @@ describe('PlaceSection 통합테스트', () => {
     await userEvent.click(regionButton('All'));
 
     expect(renderedTitles()).toEqual(titlesMatching((place) => place.year <= 2000));
+  });
+
+  /*
+   * titlesMatching이 구현과 같은 정렬 규칙을 쓰므로, 정렬 자체는 이 테스트만 검증한다.
+   * 기대값을 선언 순서와 무관한 "정렬된 연도 목록"으로 따로 만들어 비교한다.
+   */
+  it('장소를 연도 오름차순으로 노출한다', async () => {
+    render(<PlaceSection />);
+
+    await userEvent.click(yearButton(2000));
+
+    expect(renderedYears()).toEqual(places.map((place) => place.year).sort((a, b) => a - b));
   });
 
   it('장소 데이터가 없는 지역을 선택하면 빈 상태를 노출한다', async () => {

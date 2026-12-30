@@ -30,9 +30,13 @@ export const PlaceContext = createContext<PlaceContext | null>(null);
 const filterPlaces = (region: RegionType, years: readonly number[]) => {
   const maxYear = years[years.length - 1];
 
-  return places.filter(
+  const filters = places.filter(
     (place) => (region === STRING_CONST.ALL || place.region === region) && place.year <= maxYear
   );
+
+  const sortFilters = [...filters].sort((a, b) => a.year - b.year);
+
+  return sortFilters;
 };
 
 export function PlaceProvider({ children }: { children: ReactNode }) {

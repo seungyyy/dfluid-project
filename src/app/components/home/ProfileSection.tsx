@@ -1,9 +1,9 @@
 import { connection } from 'next/server';
 import { Suspense } from 'react';
 
-import { cn, shuffleArray } from 'src/utils/utils';
 import { Card } from '~components/common/atom/Card';
 import { profiles } from '~data/profiles';
+import { cn, shuffleArray } from '~lib/utils';
 
 type ProfileCardProps = {
   id: string;
@@ -12,18 +12,25 @@ type ProfileCardProps = {
   description: string;
 };
 
+/*
+ * 카드 높이를 결정하는 타이포그래피. 자리표시자가 실제 카드와 같은 줄 수로 줄바꿈되어야
+ * 높이가 맞으므로 양쪽이 이 상수만 참조한다. 색·커서처럼 높이에 영향을 주지 않는
+ * 클래스는 각자 덧붙인다.
+ */
+const TYPO = {
+  title: 'font-montserrat font-bold text-xl lg:text-2xl leading-[1.5] mt-[40px]',
+  description: 'font-montserrat text-base leading-[26px] lg:text-lg lg:leading-[30px] mt-[24px]',
+  action: 'text-base leading-[26px] lg:text-lg lg:leading-[30px] font-bold mt-[24px]'
+} as const;
+
 const ProfileCard = ({ id, title, imageUrl, description }: ProfileCardProps) => {
   return (
     <Card>
       <Card.Image src={imageUrl} alt={`profile-${id}`} width={108} height={108} />
-      <Card.Title className="font-montserrat font-bold text-xl lg:text-2xl leading-[1.5] mt-[40px]">
-        {title}
-      </Card.Title>
+      <Card.Title className={TYPO.title}>{title}</Card.Title>
       <Card.Content>
-        <p className="font-montserrat text-base leading-[26px] lg:text-lg lg:leading-[30px] text-black-text mt-[24px]">
-          {description}
-        </p>
-        <button className="text-base leading-[26px] lg:text-lg lg:leading-[30px] font-bold text-blue-link hover:text-blue-hover mt-[24px] cursor-pointer">
+        <p className={cn(TYPO.description, 'text-black-text')}>{description}</p>
+        <button className={cn(TYPO.action, 'text-blue-link hover:text-blue-hover cursor-pointer')}>
           LEARN MORE
         </button>
       </Card.Content>
@@ -36,7 +43,7 @@ const PLACEHOLDER = 'bg-gray-card rounded-[5px]';
 /*
  * 로딩 자리표시자. 실제 카드와 같은 텍스트를 visibility:hidden 으로 깔아 높이를 예약한다.
  * 같은 폰트/크기/행간으로 같은 줄 수만큼 줄바꿈되므로, 매직 넘버 없이 모든 브레이크포인트에서
- * 실제 카드와 높이가 일치한다. 타이포그래피 클래스는 위 ProfileCard와 반드시 같아야 한다.
+ * 실제 카드와 높이가 일치한다. 타이포그래피는 ProfileCard와 같은 TYPO를 참조한다.
  */
 const ProfileCardPlaceholder = ({
   title,
@@ -45,29 +52,14 @@ const ProfileCardPlaceholder = ({
   return (
     <Card aria-hidden="true">
       <div className="w-[108px] h-[108px] rounded-full bg-gray-card" />
-      <div
-        className={cn(
-          'font-montserrat font-bold text-xl lg:text-2xl leading-[1.5] mt-[40px] w-fit',
-          PLACEHOLDER
-        )}
-      >
+      <div className={cn(TYPO.title, 'w-fit', PLACEHOLDER)}>
         <span className="invisible">{title}</span>
       </div>
       <Card.Content>
-        <div
-          className={cn(
-            'font-montserrat text-base leading-[26px] lg:text-lg lg:leading-[30px] mt-[24px]',
-            PLACEHOLDER
-          )}
-        >
+        <div className={cn(TYPO.description, PLACEHOLDER)}>
           <span className="invisible">{description}</span>
         </div>
-        <div
-          className={cn(
-            'text-base leading-[26px] lg:text-lg lg:leading-[30px] font-bold mt-[24px] w-fit',
-            PLACEHOLDER
-          )}
-        >
+        <div className={cn(TYPO.action, 'w-fit', PLACEHOLDER)}>
           <span className="invisible">LEARN MORE</span>
         </div>
       </Card.Content>
